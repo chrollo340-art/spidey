@@ -85,7 +85,15 @@ class CustomDatasetDataLoader:
             self.sampler = None
             shuffle = not opt.serial_batches
 
-        self.dataloader = torch.utils.data.DataLoader(self.dataset, batch_size=opt.batch_size, shuffle=shuffle, sampler=self.sampler, num_workers=int(opt.num_threads))
+        self.dataloader = torch.utils.data.DataLoader(
+            self.dataset,
+            batch_size=opt.batch_size,
+            shuffle=shuffle,
+            sampler=self.sampler,
+            num_workers=int(opt.num_threads),
+            pin_memory=torch.cuda.is_available(),
+            persistent_workers=int(opt.num_threads) > 0,
+        )
 
     def load_data(self):
         return self

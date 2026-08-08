@@ -142,7 +142,7 @@ def export_celeba_subset(
     print("Téléchargement / chargement de CelebA (peut prendre 10–30 min la 1re fois)...")
     print(f"  Cache  : {cache_dir}")
     print(f"  Split  : {split}")
-    print(f"  Export : {count} images → {output_dir}")
+    print(f"  Export : {count} images -> {output_dir}")
 
     dataset = load_celeba_dataset(cache_dir, split)
 

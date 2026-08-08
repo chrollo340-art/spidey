@@ -63,6 +63,10 @@ def init_ddp():
     elif torch.cuda.is_available():
         device = torch.device("cuda:0")
         torch.cuda.set_device(0)
+        # Faster matmuls on Ampere+ (RTX 30xx) without changing model numerics much
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
+        torch.set_float32_matmul_precision("high")
     else:
         device = torch.device("cpu")
     print(f"Initialized with device {device}")
